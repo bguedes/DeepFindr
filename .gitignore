@@ -85,6 +85,9 @@ pnpm-debug.log*
 _bmad/
 _bmad-output/
 
+# ----- Claude Code (local agent memory & plans) -----
+.claude/
+
 # ----- Temporary -----
 *.tmp
 *.temp
