@@ -13,7 +13,7 @@
 ```
 Your documents / URLs / GitHub repos
          ↓
-  FastAPI backend  ←→  Qdrant (vector DB)  ←→  Ollama (local LLM)
+  FastAPI backend  ←→  Qdrant (vector DB)  ←→  Ollama or LM Studio (local LLM)
          ↓
   Electron desktop app  ←→  MCP server (Cursor / Claude Desktop)
 ```
@@ -30,10 +30,12 @@ Your documents / URLs / GitHub repos
 | Tool | Minimum version | Where to get it |
 |------|----------------|-----------------|
 | Docker Desktop | 4.x | [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/) |
-| Ollama | 0.3+ | [ollama.com](https://ollama.com) |
+| Ollama **or** LM Studio | Ollama 0.3+ / LM Studio 0.3+ | [ollama.com](https://ollama.com) / [lmstudio.ai](https://lmstudio.ai) |
 | Node.js | 22.6+ | [nodejs.org](https://nodejs.org) |
 | Python | 3.11+ | [python.org](https://www.python.org) |
 | uv | 0.5+ | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+
+> **LLM provider**: you can use **Ollama**, **LM Studio**, or both. DeepFindr auto-detects which provider is running at startup. If both are active, **LM Studio takes priority**. You can select the model in the app Settings.
 
 > **macOS Apple Silicon users**: this is the recommended platform. Docker Desktop must be running before you launch the app.
 
@@ -165,19 +167,35 @@ DeepFindr automatically selects the right profile based on your hardware, but yo
 
 ## Which LLM models to use
 
-The app supports two modes, each using a different model size:
+DeepFindr works with any model available in Ollama or LM Studio. The model is selected in the app **Settings → Models**.
 
-- **Live mode** — fast 7B model (good for quick answers during presentations)
-- **Prep mode** — precise 14B model (better accuracy for research)
-
-To configure your models, open the app → **Settings → Models** and enter the Ollama model names.
-
-Recommended models to pull:
+### With Ollama
 
 ```bash
-ollama pull qwen2.5:7b      # fast mode (live)
-ollama pull qwen2.5:14b     # precise mode (prep)
+ollama pull nomic-embed-text   # required — embedding model for indexing
+ollama pull qwen2.5:7b         # recommended for fast answers
+ollama pull qwen2.5:14b        # recommended for precise answers
 ```
+
+### With LM Studio
+
+Download and load any model from the LM Studio model catalog. Recommended:
+
+- **Qwen 2.5 14B Instruct (MLX)** — good balance of quality and speed on Apple Silicon
+- **Qwen3 8B (MLX)** — fast, with built-in reasoning/thinking mode
+
+> **Note**: when using LM Studio, you still need the `nomic-embed-text` embedding model in Ollama for document indexing. LM Studio is used only for answer generation.
+
+### Auto-detection
+
+DeepFindr automatically detects which provider is running:
+
+| Scenario | Provider used |
+|----------|--------------|
+| Only Ollama running | Ollama |
+| Only LM Studio running | LM Studio |
+| Both running | **LM Studio** (priority) |
+| Neither running | Error — start one of them |
 
 ---
 
