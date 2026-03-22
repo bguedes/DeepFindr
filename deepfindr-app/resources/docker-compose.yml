@@ -1,0 +1,129 @@
+---
+# DeepFindr — Docker Compose
+# Profils : mps (macOS Apple Silicon), cuda (NVIDIA Windows), cpu (fallback)
+# Usage : docker compose --profile mps up
+# IMPORTANT : Images épinglées — jamais :latest (NFR-R5)
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.1   # version fixe obligatoire
+    container_name: deepfindr-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"   # gRPC interface
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: "6334"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:6333/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  # -----------------------------------------------------------------
+  # Profile : mps — macOS Apple Silicon (M1/M2/M3)
+  # -----------------------------------------------------------------
+  backend-mps:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: deepfindr-backend
+    image: deepfindr-backend:latest
+    ports:
+      - "8000:8000"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    environment:
+      DEVICE: mps
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: "6333"
+      OLLAMA_HOST: "http://host.docker.internal:11434"   # Ollama hors Docker
+      LM_STUDIO_HOST: "http://host.docker.internal:1234" # LM Studio hors Docker
+      LIVE_MODEL: "qwen3-8b-mlx@8bit"                      # Qwen3 8B — mode thinking intégré
+      CRAWL_TIMEOUT_GLOBAL: "14400"                      # 4h pour gros sites (Oracle docs)
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    profiles:
+      - mps
+
+  # -----------------------------------------------------------------
+  # Profile : cuda — Windows NVIDIA (RTX 4060+)
+  # -----------------------------------------------------------------
+  backend-cuda:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: deepfindr-backend
+    image: deepfindr-backend:latest
+    ports:
+      - "8000:8000"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    environment:
+      DEVICE: cuda
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: "6333"
+      OLLAMA_HOST: "http://host.docker.internal:11434"
+      LM_STUDIO_HOST: "http://host.docker.internal:1234"
+      CRAWL_TIMEOUT_GLOBAL: "14400"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    profiles:
+      - cuda
+
+  # -----------------------------------------------------------------
+  # Profile : cpu — fallback sans GPU
+  # -----------------------------------------------------------------
+  backend-cpu:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: deepfindr-backend
+    image: deepfindr-backend:latest
+    ports:
+      - "8000:8000"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    environment:
+      DEVICE: cpu
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: "6333"
+      OLLAMA_HOST: "http://host.docker.internal:11434"
+      LM_STUDIO_HOST: "http://host.docker.internal:1234"
+      CRAWL_TIMEOUT_GLOBAL: "14400"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    profiles:
+      - cpu
+
+volumes:
+  qdrant_data:
+    name: deepfindr_qdrant_data   # nom fixe pour persistence entre recreations

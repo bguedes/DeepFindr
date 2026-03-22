@@ -1,0 +1,44 @@
+[project]
+name = "deepfindr-backend"
+version = "0.1.0"
+description = "DeepFindr RAG API — FastAPI backend"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic-settings>=2.6.0",
+    "structlog>=24.4.0",
+    # Database — Story 2.1+
+    "aiosqlite>=0.20.0",
+    "sqlalchemy[asyncio]>=2.0.0",
+    "alembic>=1.13.0",
+    # RAG pipeline — Story 3.1+
+    # "llama-index-core>=0.12.0",
+    # "llama-index-vector-stores-qdrant>=0.4.0",
+    # "llama-index-embeddings-ollama>=0.4.0",
+    "qdrant-client[fastembed]>=1.12.0",
+    # Ingestion — Stories 2.1-2.3+
+    "docling>=2.0.0",
+    "crawl4ai>=0.8.5",            # Web scraping : LXML statique + Playwright JS fallback + Markdown
+    "pygithub>=2.4.0",            # Story 2.3
+    "python-multipart>=0.0.22",
+    "youtube-transcript-api>=0.6.3,<1.0", # YouTube transcript extraction (no API key)
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.0",     # TestClient async
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["api", "ingestion", "rag", "llm", "models", "shared"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["api", "ingestion", "rag", "llm"]

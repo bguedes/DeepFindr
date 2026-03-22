@@ -1,0 +1,65 @@
+{
+  "workflow_version": "1.2.0",
+  "timestamps": {
+    "started": "2026-03-18T00:00:00Z",
+    "last_updated": "2026-03-18T00:00:00Z"
+  },
+  "mode": "initial_scan",
+  "scan_level": "quick",
+  "project_root": "/Users/brunoguedes/Desktop/TechBrainMaster",
+  "project_knowledge": "/Users/brunoguedes/Desktop/TechBrainMaster/docs",
+  "completed_steps": [
+    {"step": "step_1", "status": "completed", "timestamp": "2026-03-18T00:01:00Z", "summary": "Classified as multi-part with 3 parts: backend (backend), app (desktop), mcp (cli)"},
+    {"step": "step_2", "status": "completed", "timestamp": "2026-03-18T00:02:00Z", "summary": "Found 3 existing README files, no additional docs requested"},
+    {"step": "step_3", "status": "completed", "timestamp": "2026-03-18T00:03:00Z", "summary": "Tech stack: FastAPI/Python (backend), Electron+React/TS (app), Node.js MCP (mcp)"},
+    {"step": "step_4", "status": "completed", "timestamp": "2026-03-18T00:04:00Z", "summary": "Quick scan: 8 API routes, 2 data models, 5 Zustand stores, 4 MCP tools"},
+    {"step": "step_5", "status": "completed", "timestamp": "2026-03-18T00:05:00Z", "summary": "Source tree documented — 3 parts, ~60 critical files annotated"},
+    {"step": "step_6", "status": "completed", "timestamp": "2026-03-18T00:06:00Z", "summary": "Dev guide, Docker setup, test commands documented"},
+    {"step": "step_7", "status": "completed", "timestamp": "2026-03-18T00:07:00Z", "summary": "Integration architecture: 5 integration points, SSE/HTTP/IPC/stdio"},
+    {"step": "step_8", "status": "completed", "timestamp": "2026-03-18T00:08:00Z", "summary": "Architecture docs written for 3 parts"},
+    {"step": "step_9", "status": "completed", "timestamp": "2026-03-18T00:09:00Z", "summary": "All supporting docs written: project-overview, api-contracts, data-models, dev-guide"},
+    {"step": "step_10", "status": "completed", "timestamp": "2026-03-18T00:10:00Z", "summary": "Master index generated with all links, quick-ref, AI conventions"},
+    {"step": "step_11", "status": "completed", "timestamp": "2026-03-18T00:11:00Z", "summary": "Validation passed — no incomplete markers"},
+    {"step": "step_12", "status": "completed", "timestamp": "2026-03-18T00:12:00Z", "summary": "Workflow complete"}
+  ],
+  "current_step": "completed",
+  "project_classification": {
+    "repository_type": "multi-part",
+    "parts_count": 3,
+    "parts": [
+      {
+        "part_id": "backend",
+        "display_name": "Backend FastAPI",
+        "root_path": "/Users/brunoguedes/Desktop/TechBrainMaster/backend",
+        "project_type_id": "backend"
+      },
+      {
+        "part_id": "app",
+        "display_name": "Electron Desktop App",
+        "root_path": "/Users/brunoguedes/Desktop/TechBrainMaster/techbrainmaster-app",
+        "project_type_id": "desktop"
+      },
+      {
+        "part_id": "mcp",
+        "display_name": "MCP Server",
+        "root_path": "/Users/brunoguedes/Desktop/TechBrainMaster/mcp-server",
+        "project_type_id": "cli"
+      }
+    ]
+  },
+  "findings": {},
+  "outputs_generated": [
+    "project-scan-report.json",
+    "index.md",
+    "project-overview.md",
+    "architecture-backend.md",
+    "architecture-app.md",
+    "architecture-mcp.md",
+    "source-tree-analysis.md",
+    "api-contracts-backend.md",
+    "data-models-backend.md",
+    "integration-architecture.md",
+    "development-guide.md"
+  ],
+  "resume_instructions": "Starting from step_1"
+}

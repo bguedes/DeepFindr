@@ -1,0 +1,19 @@
+# Données et cache — évite un contexte de build > 1 GB
+data/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Alembic migrations générées localement (recréées en prod si besoin)
+# alembic/versions/  # décommentez si vous voulez exclure les migrations
+
+# Fichiers de dev
+*.env
+.env*
+*.log

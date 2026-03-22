@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(docker ps:*)",
+      "Bash(docker start:*)",
+      "Bash(curl -s http://localhost:6333/healthz)",
+      "Bash(node:*)",
+      "Bash(curl -s http://localhost:8000/api/v1/)",
+      "Bash(curl -s http://localhost:8000/docs)",
+      "Bash(curl:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker build:*)",
+      "Bash(python3 -m json.tool)",
+      "Bash(python3 -c \":*)"
+    ]
+  }
+}

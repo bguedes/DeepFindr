@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest rag/tests/test_retriever_filters.py api/tests/test_chat.py api/tests/test_search.py -v)",
+      "Bash(uv run:*)",
+      "Bash(uv add:*)",
+      "Bash(git stash:*)",
+      "Bash(docker exec:*)",
+      "Bash(uv sync:*)",
+      "Bash(docker compose:*)",
+      "Bash(docker ps:*)",
+      "Bash(curl -s http://localhost:8000/sources)",
+      "Bash(python3 -m json.tool)",
+      "Bash(docker stats:*)",
+      "Bash(tee /tmp/crawl_test.log)",
+      "Bash(docker events:*)",
+      "Bash(tee /tmp/crawl_depth2_test.log)"
+    ]
+  }
+}
