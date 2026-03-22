@@ -37,7 +37,7 @@ Your documents / URLs / GitHub repos
 
 > **LLM provider**: you can use **Ollama**, **LM Studio**, or both. DeepFindr auto-detects which provider is running at startup. If both are active, **LM Studio takes priority**. You can select the model in the app Settings.
 
-> **macOS Apple Silicon users**: this is the recommended platform. Docker Desktop must be running before you launch the app.
+> **Cross-platform**: DeepFindr runs on **macOS**, **Windows**, and **Linux**. Docker Desktop must be running before you launch the app. macOS Apple Silicon benefits from MLX-optimized models for faster inference.
 
 ---
 
