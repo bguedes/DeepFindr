@@ -59,7 +59,6 @@ docker-compose.override.yml
 
 # ----- IDE / Editor -----
 .vscode/settings.json
-.vscode/launch.json
 .idea/
 *.swp
 *.swo
