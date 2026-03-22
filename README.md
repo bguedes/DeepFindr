@@ -50,13 +50,16 @@ git clone <repo-url> DeepFindr
 cd DeepFindr
 ```
 
-### Step 2 — Pull the AI model
+### Step 2 — Pull a chat model
+
+Pull a chat model in **Ollama** or load one in **LM Studio**:
 
 ```bash
-ollama pull nomic-embed-text
+# Ollama example
+ollama pull qwen2.5:7b
 ```
 
-This is the embedding model used to index your documents (~274 MB).
+The embedding model for indexing is built-in and downloads automatically on first launch.
 
 ### Step 3 — Install and run everything
 
@@ -112,9 +115,9 @@ if ! docker info > /dev/null 2>&1; then
   exit 1
 fi
 
-# 2. Pull embedding model
-echo "Pulling Ollama embedding model..."
-ollama pull nomic-embed-text
+# 2. Pull a chat model (skip if using LM Studio)
+echo "Pulling Ollama chat model..."
+ollama pull qwen2.5:7b 2>/dev/null || echo "Ollama not installed — use LM Studio instead"
 
 # 3. Install backend dependencies
 echo "Installing backend dependencies..."
@@ -169,22 +172,36 @@ DeepFindr automatically selects the right profile based on your hardware, but yo
 
 DeepFindr works with any model available in Ollama or LM Studio. The model is selected in the app **Settings → Models**.
 
+> **Embedding model**: the embedding model (`nomic-embed-text-v1`) is built into the backend via ONNX and downloaded automatically on first launch. No setup needed — it works offline regardless of your LLM provider.
+
+### Choosing the right model for your hardware
+
+The model size you can run depends on your available memory (unified RAM on Mac, VRAM on NVIDIA GPUs):
+
+| Available memory | Max model size | Example models | Notes |
+|-----------------|---------------|----------------|-------|
+| **8 GB** | 7B | Qwen 2.5 7B, Llama 3.1 8B, Mistral 7B | Basic quality, fast inference |
+| **12 GB** (RTX 3060) | 7–8B | Qwen3 8B, Gemma 2 9B | Good for quick answers |
+| **16–18 GB** | 14B | Qwen 2.5 14B, Phi-4 14B | Good balance of quality and speed |
+| **24 GB** (RTX 3090/4090) | 14–22B | Mistral Small 24B, Qwen 2.5 14B (high quant) | Strong reasoning capability |
+| **32–36 GB** (M4 Pro) | 30B | Qwen 2.5 32B (Q4), DeepSeek-R1 32B | Near expert-level answers |
+| **48+ GB** (M4 Max, RTX 5090) | 70B | Qwen 2.5 72B (Q4), Llama 3.1 70B | Best quality available locally |
+
+> **Tip**: on macOS with Apple Silicon, prefer **MLX-optimized** models in LM Studio for best performance. On Windows/Linux with NVIDIA GPUs, use **GGUF** models in Ollama or LM Studio.
+
 ### With Ollama
 
+Pull any model that fits your hardware:
+
 ```bash
-ollama pull nomic-embed-text   # required — embedding model for indexing
-ollama pull qwen2.5:7b         # recommended for fast answers
-ollama pull qwen2.5:14b        # recommended for precise answers
+ollama pull qwen2.5:7b         # 8 GB+ RAM/VRAM
+ollama pull qwen2.5:14b        # 16 GB+ RAM/VRAM
+ollama pull qwen2.5:32b        # 32 GB+ RAM/VRAM
 ```
 
 ### With LM Studio
 
-Download and load any model from the LM Studio model catalog. Recommended:
-
-- **Qwen 2.5 14B Instruct (MLX)** — good balance of quality and speed on Apple Silicon
-- **Qwen3 8B (MLX)** — fast, with built-in reasoning/thinking mode
-
-> **Note**: when using LM Studio, you still need the `nomic-embed-text` embedding model in Ollama for document indexing. LM Studio is used only for answer generation.
+Download and load any model from the LM Studio model catalog. LM Studio shows compatible models based on your hardware and handles quantization automatically.
 
 ### Auto-detection
 
